@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dynamic-duo
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: dynamic-duo
+  template:
+    metadata:
+      labels:
+        app: dynamic-duo
+    spec:
+      containers:
+      - name: web-pod
+        image: nigelpoulton/dynamic-duo:1.0
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lb
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 8080
+  selector:
+    app: dynamic-duo
